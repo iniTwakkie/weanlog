@@ -1,0 +1,51 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "weanlog"
+version = "0.1.0"
+description = "weanlog: an unofficial, read-only export tool for the Solid Starts baby food tracker (JSON/CSV, SQLite, PostgreSQL)"
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [{ name = "Danie Nell" }]
+keywords = ["solid-starts", "baby", "baby-led-weaning", "food-tracker", "export", "cli", "sqlite", "postgresql", "reverse-engineering"]
+classifiers = [
+    "Development Status :: 3 - Alpha",
+    "Environment :: Console",
+    "Intended Audience :: End Users/Desktop",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Utilities",
+]
+dependencies = []
+
+[project.optional-dependencies]
+postgres = ["psycopg[binary]>=3.1"]
+dev = ["pytest>=8", "ruff>=0.6"]
+
+[project.scripts]
+weanlog = "weanlog.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/iniTwakkie/weanlog"
+Issues = "https://github.com/iniTwakkie/weanlog/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/weanlog"]
+
+[tool.ruff]
+line-length = 110
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
